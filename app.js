@@ -12,6 +12,17 @@ const VALID_STATUSES = ['Not Started', 'In Progress', 'Completed'];
 
 app.use(express.json());
 
+// Enable CORS so a browser-based frontend (the dashboard) can call this API
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+  next();
+});
+
 // Helper function to load courses from the JSON file
 // The file is created automatically if it does not exist
 function loadCourses() {
