@@ -1,0 +1,30 @@
+$ curl -X POST http://localhost:5000/api/courses -H "Content-Type: application/json" -d '{"name": "Node.js Basics", "description": "Learn Node.js fundamentals and the Express framework", "target_date": "2026-12-31", "status": "Not Started"}'
+{"message":"Course added successfully","course":{"id":1,"name":"Node.js Basics","description":"Learn Node.js fundamentals and the Express framework","target_date":"2026-12-31","status":"Not Started","created_at":"2026-11-27 18:34:35"}}
+
+$ curl -X POST http://localhost:5000/api/courses -H "Content-Type: application/json" -d '{"name": "REST API Design", "description": "Design clean and consistent REST APIs", "target_date": "2027-01-31", "status": "In Progress"}'
+{"message":"Course added successfully","course":{"id":2,"name":"REST API Design","description":"Design clean and consistent REST APIs","target_date":"2027-01-31","status":"In Progress","created_at":"2026-11-27 18:34:35"}}
+
+$ curl http://localhost:5000/api/courses
+[{"id":1,"name":"Node.js Basics","description":"Learn Node.js fundamentals and the Express framework","target_date":"2026-12-31","status":"Not Started","created_at":"2026-11-27 18:34:35"},{"id":2,"name":"REST API Design","description":"Design clean and consistent REST APIs","target_date":"2027-01-31","status":"In Progress","created_at":"2026-11-27 18:34:35"}]
+
+$ curl http://localhost:5000/api/courses/1
+{"id":1,"name":"Node.js Basics","description":"Learn Node.js fundamentals and the Express framework","target_date":"2026-12-31","status":"Not Started","created_at":"2026-11-27 18:34:35"}
+
+$ curl -X PUT http://localhost:5000/api/courses/1 -H "Content-Type: application/json" -d '{"status": "In Progress"}'
+{"message":"Course updated successfully","course":{"id":1,"name":"Node.js Basics","description":"Learn Node.js fundamentals and the Express framework","target_date":"2026-12-31","status":"In Progress","created_at":"2026-11-27 18:34:35"}}
+
+$ curl http://localhost:5000/api/courses/stats
+{"total_courses":2,"by_status":{"Not Started":0,"In Progress":2,"Completed":0}}
+
+$ curl -X DELETE http://localhost:5000/api/courses/1
+{"message":"Course deleted successfully","course":{"id":1,"name":"Node.js Basics","description":"Learn Node.js fundamentals and the Express framework","target_date":"2026-12-31","status":"In Progress","created_at":"2026-11-27 18:34:35"}}
+
+$ curl http://localhost:5000/api/courses/1
+{"error":"Course not found"}
+
+$ curl -X POST http://localhost:5000/api/courses -H "Content-Type: application/json" -d '{"name": "Missing fields"}'
+{"error":"Missing required fields: description, target_date, status"}
+
+$ curl -X POST http://localhost:5000/api/courses -H "Content-Type: application/json" -d '{"name": "Bad status", "description": "x", "target_date": "2026-12-31", "status": "Done"}'
+{"error":"Invalid status. Must be one of: Not Started, In Progress, Completed"}
+
