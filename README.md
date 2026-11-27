@@ -12,6 +12,7 @@ CodeCraftHub is a simple personalized learning platform for developers. It is a 
 - IDs (starting from 1) and `created_at` timestamps are generated automatically
 - Data is stored in `courses.json`, which is created automatically on first run
 - Clear error messages for missing fields, invalid dates or statuses, unknown courses and file errors
+- CORS enabled, so a browser-based dashboard can call the API
 - Bonus: `GET /api/courses/stats` returns course counts by status
 
 ## Installation
