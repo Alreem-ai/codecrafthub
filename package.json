@@ -1,0 +1,19 @@
+{
+  "name": "codecrafthub",
+  "version": "1.0.0",
+  "description": "CodeCraftHub - a simple personalized learning platform REST API for tracking courses",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": ["express", "rest-api", "learning", "courses"],
+  "author": "Alreem Aldossary",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
